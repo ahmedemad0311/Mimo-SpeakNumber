@@ -1,0 +1,118 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mimo SpeakNumber | نطق الأرقام بالمصري</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}
+:root{--ac:#ff4757;--ac2:#e11d2e;--bg:#0b0b0d;--card:#151518;--line:#26262b;--mut:#9aa0a6}
+body{background:radial-gradient(circle at 20% 0%,#1c0a0e,#0b0b0d 55%);color:#fff;font-family:Cairo,system-ui,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:#0b0b0dcc;border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:900;color:var(--ac)}
+.back{color:#cfd3d7;text-decoration:none;font-size:.85rem;border:1px solid var(--line);padding:6px 12px;border-radius:999px;transition:.2s}
+.back:hover{border-color:var(--ac);color:#fff}
+main{padding-bottom:40px}
+h1{font-size:clamp(1.25rem,5vw,1.9rem);margin:18px 0 4px}
+.sub{color:var(--mut);font-size:.88rem;margin-bottom:14px;line-height:1.7}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 10px 30px #0006}
+canvas{display:block;width:100%;height:auto;border-radius:14px;background:#08080a;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:700;cursor:pointer;transition:.2s;font-size:.88rem;white-space:nowrap}
+.btn:hover{background:#ff5f6d}
+.btn.ghost{background:#1d1d22;border:1px solid var(--line);color:#e9e9e9}
+.btn:active{transform:scale(.96)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:.85rem;color:var(--mut)}
+input[type=range]{accent-color:var(--ac);width:120px}
+.chip{width:26px;height:26px;border-radius:50%;border:2px solid #fff3;cursor:pointer}
+.chip.on{border-color:#fff;transform:scale(1.1)}
+.msg{font-size:.82rem;color:#ffb4bb;min-height:18px;margin-top:6px}
+.foot{text-align:center;color:#5b5f66;font-size:.75rem;padding:18px 0}
+
+.inp{width:100%;background:#0e0e11;border:1px solid var(--line);border-radius:14px;color:#fff;font-family:inherit;font-size:clamp(1.4rem,7vw,2rem);font-weight:900;text-align:center;padding:14px;direction:ltr}
+.inp:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px #ff475722}
+.out{margin-top:12px;background:#0e0e11;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:64px;font-size:clamp(1rem,4.4vw,1.3rem);font-weight:700;line-height:1.9;color:#fff}
+.out span{display:inline-block;opacity:0;transform:translateY(8px);animation:up .35s forwards;margin-inline-end:.15em}
+@keyframes up{to{opacity:1;transform:none}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pad button{background:#1d1d22;border:1px solid var(--line);color:#fff;font-family:inherit;font-size:1.15rem;font-weight:700;padding:14px 0;border-radius:12px;cursor:pointer;transition:.15s}
+.pad button:active{transform:scale(.96);background:#26262e}
+.pad button.wide{grid-column:span 2}
+</style></head><body>
+<div class="nav"><div class="wrap"><div class="logo">🔢 Mimo SpeakNumber</div><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">← البورتفوليو</a></div></div>
+<main class="wrap">
+<h1>نطق الأرقام بالمصري 🔢</h1>
+<p class="sub">اكتب أي رقم والموقع يقولك بيتنطق إزاي بالمصري، وينطقه بصوته كمان.</p>
+<div class="panel">
+<input class="inp" id="num" inputmode="numeric" placeholder="اكتب رقم..." autocomplete="off">
+<div class="out" id="out">اكتب رقم يا معلم 👇</div>
+<div class="pad">
+<button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+<button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+<button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+<button data-k="0">0</button><button data-k="del">⌫</button><button data-k="clr">C</button>
+</div>
+</div>
+<div class="tools">
+<button class="btn" id="say">🔊 انطقه</button>
+<button class="btn ghost" id="rnd">🎲 رقم عشوائي</button>
+<button class="btn ghost" id="cp">📋 انسخ النطق</button>
+</div>
+<div class="msg" id="msg"></div>
+<div class="foot">Mimo SpeakNumber · النطق الصوتي بيعتمد على أصوات المتصفح</div>
+</main>
+<script>
+const ONES=['','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة'];
+const TEENS=['عشرة','حداشر','اتناشر','تلاتاشر','أربعتاشر','خمستاشر','ستاشر','سبعتاشر','تمنتاشر','تسعتاشر'];
+const TENS=['','','عشرين','تلاتين','أربعين','خمسين','ستين','سبعين','تمانين','تسعين'];
+const HUND=['','مية','ميتين','تلتمية','ربعمية','خمسمية','ستمية','سبعمية','تمنية','تسعمية'];
+function u100(n){if(!n)return '';if(n<10)return ONES[n];if(n===10)return 'عشرة';if(n<20)return TEENS[n-10];const t=Math.floor(n/10),o=n%10;return o?ONES[o]+' و'+TENS[t]:TENS[t]}
+function u1000(n){const h=Math.floor(n/100),r=n%100;const p=[];if(h)p.push(HUND[h]);if(r){const w=u100(r);return p.length?p[0]+' و'+w:w}return p[0]||''}
+function grp(n,one,two,many){if(!n)return '';if(n===1)return one;if(n===2)return two;if(n<=10)return u1000(n)+' '+many;return u1000(n)+' '+one}
+function words(v){
+ let n=Math.abs(v);
+ if(n===0)return 'صفر';
+ const parts=[];
+ const b=Math.floor(n/1e9),m=Math.floor(n%1e9/1e6),k=Math.floor(n%1e6/1000),r=n%1000;
+ if(b)parts.push(grp(b,'مليار','مليارين','مليار'));
+ if(m)parts.push(grp(m,'مليون','مليونين','مليون'));
+ if(k)parts.push(grp(k,'ألف','ألفين','آلاف'));
+ if(r)parts.push(u1000(r));
+ return (v<0?'سالب ':'')+parts.join(' و');
+}
+const $=id=>document.getElementById(id);
+function show(){
+ const raw=$('num').value.replace(/[^\d]/g,'').slice(0,12);
+ if(raw!==$('num').value)$('num').value=raw;
+ const v=parseInt(raw||'0',10);
+ const w=words(v);
+ const out=$('out');out.innerHTML='';
+ if(!raw){out.textContent='اكتب رقم يا معلم 👇';return}
+ w.split(' ').forEach((x,i)=>{const s=document.createElement('span');s.textContent=x;s.style.animationDelay=(i*55)+'ms';out.appendChild(s);out.appendChild(document.createTextNode(' '))});
+}
+$('num').addEventListener('input',show);
+document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{
+ const k=b.dataset.k;
+ if(k==='clr')$('num').value='';
+ else if(k==='del')$('num').value=$('num').value.slice(0,-1);
+ else if($('num').value.length<12)$('num').value+=k;
+ show();
+});
+function say(){
+ const w=$('out').textContent.trim();
+ if(!w||!$('num').value)return;
+ if(!('speechSynthesis'in window)){$('msg').textContent='المتصفح ده مش بيدعم النطق الصوتي، بس النطق مكتوب فوق.';return}
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(w);
+  const vs=speechSynthesis.getVoices()||[];
+  const ar=vs.find(v=>/ar[-_]?EG/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang));
+  if(ar)u.voice=ar;
+  u.lang=ar?ar.lang:'ar-EG';u.rate=.95;u.pitch=1;
+  speechSynthesis.speak(u);
+  $('msg').textContent=ar?'بيتنطق بصوت: '+ar.name:'مفيش صوت عربي في المتصفح ده، بس الكلام مكتوب فوق.';
+ }catch(e){$('msg').textContent='حصلت مشكلة في النطق.'}
+}
+$('say').onclick=say;
+$('rnd').onclick=()=>{const n=Math.floor(Math.random()*Math.pow(10,1+Math.floor(Math.random()*7)));$('num').value=n;show()};
+$('cp').onclick=async()=>{const w=$('out').textContent.trim();if(!w)return;try{await navigator.clipboard.writeText(w);$('msg').textContent='اتنسخ ✅'}catch(e){$('msg').textContent='مش قادر أنسخ، اختار النص بإيدك.'}};
+show();
+</script></body></html>
