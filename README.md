@@ -6,4 +6,4 @@ Type any number and it tells you how it is said in Egyptian Arabic and writes it
 
 > اكتب أي رقم وهو يقولك بيتنطق إزاي بالمصري ويكتبهولك صح، وينطقه بصوت المتصفح، مع رقم عشوائي ونسخ النطق.
 
-Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 360 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step. Part of [Mimo](https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/), 365 live web projects by [Ahmed Qunana](https://github.com/ahmedemad0311).
